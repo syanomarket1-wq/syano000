@@ -1,4 +1,4 @@
-modules = ["nodejs-20", "python-3.11", "web"]
+modules = ["nodejs-20", "python-3.11", "web", "postgresql-16"]
 
 [deployment]
 router = "application"
@@ -41,7 +41,7 @@ outputType = "console"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "cd artifacts/embedding-service && EMBEDDING_PORT=8000 .venv/bin/python main.py"
+args = "cd artifacts/embedding-service && EMBEDDING_PORT=8000 python3 main.py"
 waitForPort = 8000
 
 [[workflows.workflow]]
